@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ananya Gupta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&family=Fraunces:ital,wght@1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #faf9f6;
+      --bg2:     #f3f0ea;
+      --bg3:     #eae6de;
+      --navy:    #0e1c2b;
+      --teal:    #0a91b1;
+      --teal-lt: #ddf2f8;
+      --coral:   #e85c45;
+      --coral-lt:#fdecea;
+      --lav:     #7c6fcd;
+      --lav-lt:  #eeedfb;
+      --gold:    #c49a3c;
+      --gold-lt: #fdf5e0;
+      --green:   #3a9e72;
+      --green-lt:#e2f5ed;
+      --text:    #181818;
+      --muted:   #5c6370;
+      --dim:     #a0a7b0;
+      --border:  #ddd8ce;
+      --display: 'Syne', sans-serif;
+      --sans:    'DM Sans', sans-serif;
+      --serif:   'Fraunces', Georgia, serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(250,249,246,0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--teal), var(--lav));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* LAYOUT */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 2.5rem; }
+    section { padding: 5.5rem 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* HERO */
+    #hero { padding-top: 9rem; padding-bottom: 5rem; position: relative; overflow: hidden; }
+    .hero-blobs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.12; }
+    .blob-1 { width: 380px; height: 380px; background: var(--teal);  top: -80px; right: -60px; }
+    .blob-2 { width: 260px; height: 260px; background: var(--lav);   bottom: 0;  right: 160px; }
+    .blob-3 { width: 200px; height: 200px; background: var(--coral); top: 80px;  left: -40px; opacity: 0.07; }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 400px; gap: 3.5rem; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 1rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--teal); }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(3.2rem, 7vw, 5.5rem);
+      font-weight: 800; line-height: 0.95; letter-spacing: -0.03em;
+      color: var(--navy); margin-bottom: 1.4rem;
+    }
+    h1 .name-italic {
+      font-family: var(--serif); font-weight: 300; font-style: italic;
+      color: var(--teal); display: block;
+    }
+    .hero-tagline { font-size: 14px; color: var(--muted); line-height: 1.9; max-width: 380px; margin-bottom: 2rem; }
+    .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.65rem 1.5rem; border: 1.5px solid var(--navy);
+      color: var(--navy); background: transparent; cursor: pointer; transition: all 0.2s;
+    }
+    .btn:hover { background: var(--navy); color: var(--bg); }
+    .btn-teal  { border-color: var(--teal); color: var(--teal); }
+    .btn-teal:hover { background: var(--teal); color: white; }
+    .btn-ghost { border-color: var(--border); color: var(--muted); }
+    .btn-ghost:hover { border-color: var(--navy); color: var(--navy); }
+
+    .hero-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+    }
+    .hero-card-top {
+      background: var(--navy); padding: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--lav));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-size: 18px; font-weight: 800; color: white; flex-shrink: 0;
+    }
+    .hero-card-name { color: white; font-weight: 500; font-size: 14px; }
+    .hero-card-sub  { color: rgba(255,255,255,0.5); font-size: 11px; }
+    .hc-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.85rem 1.4rem; border-bottom: 1px solid var(--border); gap: 1rem;
+    }
+    .hc-row:last-child { border-bottom: none; }
+    .hc-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+    .hc-val   { font-size: 12px; font-weight: 500; color: var(--navy); text-align: right; }
+    .badge {
+      display: inline-block; font-size: 9px; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px;
+    }
+    .badge-teal  { background: var(--teal-lt);  color: var(--teal); }
+    .badge-lav   { background: var(--lav-lt);   color: var(--lav); }
+    .badge-gold  { background: var(--gold-lt);  color: var(--gold); }
+    .badge-coral { background: var(--coral-lt); color: var(--coral); }
+    .badge-green { background: var(--green-lt); color: var(--green); }
+
+    /* SECTION HEADER */
+    .sec-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+    .sec-num { font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--dim); }
+    h2 { font-family: var(--display); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+    .sec-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* CURRENTLY */
+    .current-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .current-card {
+      background: white; border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.5rem; border-top: 4px solid var(--teal);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .current-card:nth-child(2) { border-top-color: var(--lav); }
+    .current-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.07); }
+    .current-now-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 0.9rem;
+    }
+    .now-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--teal);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .current-role { font-family: var(--display); font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+    .current-org  { font-size: 11px; color: var(--teal); letter-spacing: 0.05em; font-weight: 500; margin-bottom: 0.8rem; }
+    .current-card:nth-child(2) .current-org { color: var(--lav); }
+    .current-desc { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+    /* EXPERIENCE */
+    .exp-item {
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 0 2rem; padding: 2rem 0; border-top: 1px solid var(--border);
+    }
+    .exp-item:first-of-type { border-top: none; padding-top: 0; }
+    .exp-date { font-size: 11px; color: var(--dim); padding-top: 2px; }
+    .exp-org  { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--coral); text-transform: uppercase; margin-bottom: 0.2rem; }
+    .exp-role { font-family: var(--display); font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.7rem; }
+    .exp-bullets { list-style: none; font-size: 13px; color: var(--muted); }
+    .exp-bullets li { padding-left: 1.2rem; position: relative; margin-bottom: 0.35rem; }
+    .exp-bullets li::before { content: '->'; position: absolute; left: 0; color: var(--coral); font-size: 10px; line-height: 2; }
+
+    /* PROJECTS */
+    .project-card {
+      background: white; border: 1px solid var(--border); border-radius: 14px;
+      padding: 2rem; margin-bottom: 1.5rem; border-left: 5px solid var(--teal);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:nth-child(2) { border-left-color: var(--lav); }
+    .project-card:nth-child(3) { border-left-color: var(--coral); }
+    .project-card:nth-child(4) { border-left-color: var(--gold); }
+    .project-card:nth-child(5) { border-left-color: var(--green); }
+    .project-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+    .project-meta-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 0.5rem; gap: 1rem; flex-wrap: wrap;
+    }
+    .project-org   { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    .project-title { font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 0.7rem; }
+    .project-desc  { font-size: 13px; color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+    .project-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 99px; background: var(--bg2);
+      color: var(--muted); border: 1px solid var(--border);
+    }
+    .project-link {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--teal); display: inline-flex; align-items: center; gap: 4px; transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 8px; }
+
+    /* GALLERY */
+    .gallery {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem; margin: 1.2rem 0 1.4rem; border-radius: 8px; overflow: hidden;
+    }
+    .gallery.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .gallery.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .gallery-img { aspect-ratio: 1; overflow: hidden; background: var(--bg3); position: relative; }
+    .gallery-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .gallery-img:hover img { transform: scale(1.05); }
+    .gallery-img .caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(14,28,43,0.65); color: white;
+      font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 5px 8px; text-align: center;
+    }
+
+    /* AWARDS */
+    .awards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .award-card {
+      background: white; border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .award-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+    .award-type {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--lav); margin-bottom: 0.1rem;
+    }
+    .award-name { font-family: var(--display); font-size: 0.95rem; font-weight: 700; color: var(--navy); line-height: 1.25; }
+    .award-body { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+    .award-year { font-size: 10px; color: var(--dim); font-weight: 500; margin-top: auto; }
+
+    /* award with photo */
+    .award-photo {
+      width: 100%; aspect-ratio: 4/3; overflow: hidden;
+      border-radius: 8px; margin-bottom: 0.5rem;
+    }
+    .award-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* SCHOLARSHIPS */
+    .scholarship-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+    .scholarship-card {
+      background: var(--gold-lt); border: 1px solid #e8d9a8; border-radius: 12px;
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .scholarship-label { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+    .scholarship-name { font-family: var(--display); font-size: 0.9rem; font-weight: 700; color: #7a5a10; line-height: 1.3; }
+    .scholarship-body { font-size: 11.5px; color: #9a7230; }
+    .scholarship-year { font-size: 10px; color: #b8933a; margin-top: auto; }
+
+    /* SKILLS */
+    .skills-section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .skill-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.9rem; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font-size: 11px; font-weight: 500; padding: 4px 12px;
+      border-radius: 99px; border: 1px solid var(--border); color: var(--muted); background: white;
+    }
+    .chip.teal  { background: var(--teal-lt);  border-color: #a8dde8; color: var(--teal); }
+    .chip.lav   { background: var(--lav-lt);   border-color: #c8c4f0; color: var(--lav); }
+    .chip.coral { background: var(--coral-lt); border-color: #f4c4bc; color: var(--coral); }
+
+    /* CONTACT */
+    #contact { background: var(--bg2); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+    .contact-left h2 { margin-bottom: 0.75rem; }
+    .contact-tagline { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-item { display: flex; align-items: center; gap: 0.75rem; }
+    .contact-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); width: 60px; }
+    .contact-value { font-size: 13px; color: var(--navy); font-weight: 500; }
+    .contact-value a:hover { color: var(--teal); }
+    .contact-right { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-link-card {
+      background: white; border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 500; color: var(--navy);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .contact-link-card:hover { border-color: var(--teal); transform: translateX(3px); color: var(--teal); }
+    .contact-link-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+
+    /* FOOTER */
+    footer { background: var(--navy); }
+    .footer-inner {
+      max-width: 900px; margin: 0 auto; padding: 2rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-left { font-family: var(--display); font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); transition: color 0.2s;
+    }
+    .footer-links a:hover { color: white; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    .fade { animation: fadeUp 0.7s ease both; }
+    .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.18s; }
+    .d3 { animation-delay: 0.30s; } .d4 { animation-delay: 0.42s; }
+    .d5 { animation-delay: 0.55s; }
+
+    /* MOBILE */
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      .container { padding: 0 1.25rem; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .current-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.3rem; }
+      .awards-grid { grid-template-columns: 1fr 1fr; }
+      .scholarship-row { grid-template-columns: 1fr; }
+      .skills-section { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: repeat(2,1fr); }
+      .contact-inner { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 1.2rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">AG</span>
+  <ul class="nav-links">
+    <li><a href="#currently">Now</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-eyebrow fade d1">Systems Engineering &amp; Design · UIUC</span>
+        <h1 class="fade d2">ANANYA<span class="name-italic">Gupta.</span></h1>
+        <p class="hero-tagline fade d3">
+          Engineer and designer at UIUC — I work across AI orchestration, radar signal processing,
+          and precision CAD. I build things that are rigorous, useful, and thoughtfully crafted.
+        </p>
+        <div class="cta-row fade d4">
+          <a href="#contact" class="btn">Get in touch</a>
+          <a href="https://linkedin.com/in/ananyapgupta" target="_blank" class="btn btn-teal">LinkedIn</a>
+          <a href="https://github.com/ananyaprakashgupta" target="_blank" class="btn btn-ghost">GitHub</a>
+
+        </div>
+      </div>
+
+      <div class="hero-card fade d5">
+        <div class="hero-card-top">
+          <div class="avatar">AG</div>
+          <div>
+            <div class="hero-card-name">Ananya Gupta</div>
+            <div class="hero-card-sub">Systems Engineering &amp; Design</div>
+          </div>
+        </div>
+        <div>
+          <div class="hc-row">
+            <span class="hc-label">University</span>
+            <span class="hc-val">UIUC · Grainger College</span>
+          </div>
+          <div class="hc-row">
+            <span class="hc-label">Program</span>
+            <span class="hc-val">B.S. Systems Eng. &amp; Design</span>
+          </div>
+          <div class="hc-row">
+            <span class="hc-label">Honors</span>
+            <span class="hc-val"><span class="badge badge-gold">James Scholar</span></span>
+          </div>
+          <div class="hc-row">
+            <span class="hc-label">Graduating</span>
+            <span class="hc-val">May 2028</span>
+          </div>
+          <div class="hc-row">
+            <span class="hc-label">Currently at</span>
+            <span class="hc-val"><span class="badge badge-teal">Oracle · Summer 2026</span></span>
+          </div>
+          <div class="hc-row">
+            <span class="hc-label">Focus</span>
+            <span class="hc-val">AI · Radar · CAD Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY -->
+<section id="currently">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">01</span>
+      <h2>Currently</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="current-grid">
+      <div class="current-card">
+        <div class="current-now-badge" style="color:var(--teal);">
+          <span class="now-dot"></span> Summer 2026
+        </div>
+        <div class="current-role">Tax &amp; Treasury Technology Analyst</div>
+        <div class="current-org">Oracle · Hybrid</div>
+        <p class="current-desc">
+          Embedded on Oracle's APEX team, building AI-powered solutions for enterprise tax and treasury workflows.
+          Developing client-specific applications, integrating intelligent automation into complex financial systems,
+          and translating business requirements into production-ready APEX features.
+        </p>
+      </div>
+      <div class="current-card">
+        <div class="current-now-badge" style="color:var(--lav);">
+          <span class="now-dot" style="background:var(--lav);"></span> Feb 2026 – Present
+        </div>
+        <div class="current-role">Consultant</div>
+        <div class="current-org">Illinois Business Consulting</div>
+        <p class="current-desc">
+          Architecting a multi-agent AI orchestration workflow for a Big 4 consulting firm to automate the
+          end-to-end innovation lifecycle — from initial idea sourcing to market validation.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">02</span>
+      <h2>Experience</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">May – Aug 2025</div>
+      <div>
+        <div class="exp-org">Dreamcast · Delhi, IND</div>
+        <div class="exp-role">Project Intern</div>
+        <ul class="exp-bullets">
+          <li>Tested and maintained 5+ mobile event apps across live deployments.</li>
+          <li>Managed 100+ schedule entries and speaker details through backend tools, keeping event timelines accurate in real time.</li>
+          <li>Improved backend tracking workflows using Notion, reducing data entry time and improving cross-team consistency.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Sep 2024 – Present</div>
+      <div>
+        <div class="exp-org">UIUC Housing Information Office · Champaign, IL</div>
+        <div class="exp-role">Student Office Assistant</div>
+        <ul class="exp-bullets">
+          <li>Manage 200+ housing inquiries via phone, email, and walk-in clients.</li>
+          <li>Coordinate data entry and tracking of housing assignments in internal systems.</li>
+          <li>Partner with housing staff to streamline communication and reduce package delivery delays.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">03</span>
+      <h2>Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta-row">
+        <span class="project-org">Design for America · UIUC</span>
+        <span class="badge badge-green">Active</span>
+      </div>
+      <div class="project-title">Illini-Swap — Student Marketplace App</div>
+      <p class="project-desc">
+        Contributing to Illini-Swap, a circular marketplace app for UIUC students to exchange second-hand goods sustainably.
+        Supporting app launch planning and outreach strategy as part of the Environment &amp; Sustainability team.
+      </p>
+      <div class="project-footer">
+        <div class="tags">
+          <span class="tag">Product Design</span>
+          <span class="tag">Sustainability</span>
+          <span class="tag">Marketing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta-row">
+        <span class="project-org">Synapse Systems · Delhi — Summer 2025</span>
+        <span class="badge badge-teal">Complete</span>
+      </div>
+      <div class="project-title">MTI Radar System Simulation</div>
+      <p class="project-desc">
+        Designed and simulated a Moving Target Indicator (MTI) radar system in MATLAB for detecting moving objects
+        such as aircraft while filtering out static environmental clutter. Built in two phases: a foundational
+        2-pulse canceller proving core MTI principles, then a full Phased Array Toolbox model with a 3-pulse canceller,
+        realistic platform dynamics at 10 GHz, and range-Doppler map visualization. Target visibility improved by 60%+ in noisy environments.
+      </p>
+      <div class="project-footer">
+        <div class="tags">
+          <span class="tag">MATLAB</span>
+          <span class="tag">Signal Processing</span>
+          <span class="tag">Doppler</span>
+          <span class="tag">FFT</span>
+          <span class="tag">Phased Array</span>
+        </div>
+        <a href="https://github.com/ananyaprakashgupta/mti-radar-simulation" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta-row">
+        <span class="project-org">MATH 285 · James Scholar Honors Project · UIUC — SP26</span>
+        <span class="badge badge-lav">Complete</span>
+      </div>
+      <div class="project-title">Predator-Prey Dynamics — Mathematical Simulation</div>
+      <p class="project-desc">
+        Modeled three progressively realistic predator-prey systems using Python and differential equations.
+        System 1.1 produces perpetual undamped oscillations (classical Lotka-Volterra). Adding a carrying
+        capacity and bounded consumption rate in System 1.3 stabilises the population into a fixed-point
+        coexistence for small values of M, recovering oscillatory behaviour as M grows — demonstrating how
+        ecological constraints reshape long-term dynamics.
+      </p>
+      <div class="project-footer">
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Differential Equations</span>
+          <span class="tag">Mathematical Modeling</span>
+          <span class="tag">Lotka-Volterra</span>
+        </div>
+        <a href="https://github.com/ananyaprakashgupta/Predator-Prey-Simulation" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta-row">
+        <span class="project-org">SE 101 · CAD Design Team · UIUC — Spring 2025</span>
+        <span class="badge badge-coral">Complete</span>
+      </div>
+      <div class="project-title">MaxUSee Telescope — Reverse Engineering &amp; CAD</div>
+      <p class="project-desc">
+        Reverse-engineered and fully modelled a 60+ part kids' telescope in Fusion 360, including motion constraints,
+        tolerance analysis, and stress simulations in ANSYS. Improved assembly accuracy by 25% and presented simulation results to faculty.
+      </p>
+      <!--
+        PHOTO SETUP: download these 3 images from cadthingsdone.carrd.co and save them as:
+          assets/images/telescope-1.jpg
+          assets/images/telescope-2.jpg
+          assets/images/telescope-3.jpg
+        Then upload the assets/ folder to your GitHub repo alongside index.html.
+      -->
+      <div class="gallery cols-3">
+        <div class="gallery-img"><img src="assets/images/telescope-1.jpg" alt="Telescope CAD render 1" loading="lazy" /></div>
+        <div class="gallery-img"><img src="assets/images/telescope-2.jpg" alt="Telescope CAD render 2" loading="lazy" /></div>
+        <div class="gallery-img"><img src="assets/images/telescope-3.jpg" alt="Telescope CAD render 3" loading="lazy" /></div>
+      </div>
+      <div class="project-footer">
+        <div class="tags">
+          <span class="tag">Fusion360</span>
+          <span class="tag">ANSYS</span>
+          <span class="tag">Tolerance Analysis</span>
+          <span class="tag">Reverse Engineering</span>
+        </div>
+        <a href="https://docs.google.com/document/d/1-JTPq3THirzEopc130Q3_echupAsuwcpwxbmzfTaSsY/edit" target="_blank" class="project-link">Full Report →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta-row">
+        <span class="project-org">CAD Portfolio · Personal Work</span>
+        <span class="badge badge-lav">Ongoing</span>
+      </div>
+      <div class="project-title">Product Design Collection</div>
+      <p class="project-desc">
+        A collection of consumer product designs modelled from scratch in Fusion 360 — a garlic press, freeform steam press iron,
+        decorative stem, and ball valve assembly. Each piece focuses on form, function, and manufacturing feasibility.
+      </p>
+      <!--
+        PHOTO SETUP: download these 4 images from cadthingsdone.carrd.co and save as:
+          assets/images/garlic-press.jpg
+          assets/images/press-iron.jpg
+          assets/images/stem.jpg
+          assets/images/ball-valve.jpg
+      -->
+      <div class="gallery">
+        <div class="gallery-img">
+          <img src="assets/images/garlic-press.jpg" alt="Garlic Press" loading="lazy" />
+          <span class="caption">Garlic Press</span>
+        </div>
+        <div class="gallery-img">
+          <img src="assets/images/press-iron.jpg" alt="Freeform Press Iron" loading="lazy" />
+          <span class="caption">Press Iron</span>
+        </div>
+        <div class="gallery-img">
+          <img src="assets/images/stem.jpg" alt="Stem Design" loading="lazy" />
+          <span class="caption">Stem</span>
+        </div>
+        <div class="gallery-img">
+          <img src="assets/images/ball-valve.jpg" alt="Ball Valve Assembly" loading="lazy" />
+          <span class="caption">Ball Valve</span>
+        </div>
+      </div>
+      <div class="project-footer">
+        <div class="tags">
+          <span class="tag">Fusion360</span>
+          <span class="tag">Product Design</span>
+          <span class="tag">Assembly</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">04</span>
+      <h2>Awards &amp; Honors</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="awards-grid">
+      <div class="award-card">
+        <!--
+          PHOTO SETUP: save the Spot It team photo as assets/images/spot-it.jpg
+          and upload it to your GitHub repo.
+        -->
+        <div class="award-photo">
+          <img src="assets/images/spot-it.jpg" alt="Spot It team at IISE Shark Tank" loading="lazy" />
+        </div>
+        <div class="award-type">Competition</div>
+        <div class="award-name">IISE Shark Tank — 3rd Place</div>
+        <p class="award-body">Spot It: a campus parking optimization app that uses AI and occupancy data to make finding parking effortless for UIUC students.</p>
+        <div class="award-year">2025</div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-type">Competition</div>
+        <div class="award-name">Mottier Innovation Challenge — Finalist</div>
+        <p class="award-body">Industrial &amp; Systems Engineering, UIUC. Competed as a finalist in the university-wide innovation challenge.</p>
+        <div style="margin-top:0.4rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="https://github.com/ananyaprakashgupta/mottier-innovation-challenge-25" target="_blank" class="project-link" style="font-size:10px;">GitHub →</a>
+          <a href="https://docs.google.com/presentation/d/1pe4jlOGOdss7ygAW6zdzgobYfplSvb5i9MMVJAnlX7E/edit" target="_blank" class="project-link" style="font-size:10px; color:var(--lav);">Presentation →</a>
+        </div>
+        <div class="award-year">2025</div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-type">Honors Program</div>
+        <div class="award-name">James Scholar</div>
+        <p class="award-body">Grainger College of Engineering honors program for top-performing students at UIUC.</p>
+        <div style="margin-top:0.5rem;">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--dim); margin-bottom:0.3rem;">SP26 Project</div>
+          <div style="font-size:12px; font-weight:600; color:var(--navy); margin-bottom:0.2rem;">Predator-Prey Simulation</div>
+          <p style="font-size:11.5px; color:var(--muted); line-height:1.6; margin-bottom:0.4rem;">Mathematical modeling of predator-prey dynamics across three systems — from idealized oscillations to realistic stabilized coexistence — using Python and differential equations.</p>
+          <a href="https://github.com/ananyaprakashgupta/Predator-Prey-Simulation" target="_blank" class="project-link" style="font-size:10px;">GitHub →</a>
+        </div>
+        <div class="award-year">2024 – Present</div>
+      </div>
+    </div>
+
+    <div class="scholarship-row">
+      <div class="scholarship-card">
+        <div class="scholarship-label">Scholarship</div>
+        <div class="scholarship-name">Grainger Continuing Student Scholarship</div>
+        <p class="scholarship-body">Grainger College of Engineering, UIUC.</p>
+        <div class="scholarship-year">May 2026</div>
+      </div>
+      <div class="scholarship-card">
+        <div class="scholarship-label">Scholarship</div>
+        <div class="scholarship-name">ISE Visionary Scholarship</div>
+        <p class="scholarship-body"><a href="https://ise.illinois.edu/undergraduate/resources/scholarships/ise-visionary-scholarship" target="_blank" style="color:var(--gold); text-decoration:underline;">Industrial &amp; Enterprise Systems Engineering</a>, UIUC.</p>
+        <div class="scholarship-year">May 2026</div>
+      </div>
+      <div class="scholarship-card">
+        <div class="scholarship-label">Scholarship</div>
+        <div class="scholarship-name">Mildred Maddux &amp; Lisle Abbott Rose Scholarship</div>
+        <p class="scholarship-body"><a href="https://ise.illinois.edu/undergraduate/resources/scholarships/rose-scholarship" target="_blank" style="color:var(--gold); text-decoration:underline;">ISE, UIUC</a>.</p>
+        <div class="scholarship-year">May 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section>
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">05</span>
+      <h2>Leadership</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="exp-item" style="border-top:none; padding-top:0;">
+      <div class="exp-date">Sep 2024 – Present</div>
+      <div>
+        <div class="exp-org" style="color:var(--lav);">Illinois Design Challenge · Champaign, IL</div>
+        <div class="exp-role">Head of Logistics</div>
+        <ul class="exp-bullets">
+          <li>Managed a $2,000+ event budget across three sub-events with full financial transparency and university compliance reporting.</li>
+          <li>Increased event visibility by 50%+ year-over-year through targeted outreach and strategic marketing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">06</span>
+      <h2>Skills</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-section">
+      <div>
+        <div class="skill-group-label">Languages</div>
+        <div class="chip-wrap">
+          <span class="chip teal">Python</span>
+          <span class="chip teal">MATLAB</span>
+          <span class="chip teal">JavaScript</span>
+          <span class="chip teal">HTML / CSS</span>
+          <span class="chip teal">Java</span>
+          <span class="chip teal">MySQL</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Engineering Tools</div>
+        <div class="chip-wrap">
+          <span class="chip lav">Fusion360</span>
+          <span class="chip lav">ANSYS</span>
+          <span class="chip lav">Simulink</span>
+          <span class="chip lav">Figma</span>
+          <span class="chip lav">Adobe Suite</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Platforms</div>
+        <div class="chip-wrap">
+          <span class="chip coral">Git / GitHub</span>
+          <span class="chip coral">Oracle APEX</span>
+          <span class="chip coral">Power BI</span>
+          <span class="chip coral">Notion</span>
+          <span class="chip coral">Trello</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-num">07</span>
+      <h2>Contact</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-left">
+        <p class="contact-tagline">
+          Open to research collaborations, internship opportunities, and interesting conversations.
+          Reach out anytime — I'd love to connect.
+        </p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <span class="contact-value"><a href="mailto:ananyaprakashgupta@gmail.com">ananyaprakashgupta@gmail.com</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Phone</span>
+            <span class="contact-value"><a href="tel:+12179798993">217-979-8993</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Based</span>
+            <span class="contact-value">Champaign, IL</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <a href="https://linkedin.com/in/ananyapgupta" target="_blank" class="contact-link-card">
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div>linkedin.com/in/ananyapgupta</div>
+          </div>
+          <span style="color:var(--dim);">→</span>
+        </a>
+        <a href="https://github.com/ananyaprakashgupta" target="_blank" class="contact-link-card">
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div>github.com/ananyaprakashgupta</div>
+          </div>
+          <span style="color:var(--dim);">→</span>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-left">Ananya Gupta · UIUC · Class of 2028</span>
+    <ul class="footer-links">
+      <li><a href="https://linkedin.com/in/ananyapgupta" target="_blank">LinkedIn</a></li>
+      <li><a href="https://github.com/ananyaprakashgupta" target="_blank">GitHub</a></li>
+      <li><a href="mailto:ananyaprakashgupta@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
